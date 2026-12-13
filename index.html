@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d0e1a" />
+    <title>Glyphwalker: learn Vim in a keyboard-only adventure</title>
+    <meta
+      name="description"
+      content="A free browser game that teaches Vim. Walk a world made of text with real Vim motions, mend corrupted files in battles fought in a real Vim emulator, and play 144 holes of Vim golf. Keyboard only, no account, no install."
+    />
+    <meta name="author" content="Toni Dezman" />
+    <meta name="application-name" content="Glyphwalker" />
+    <link rel="canonical" href="https://tonidezman.github.io/glyphwalker/" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231a1c2c'/><rect x='4' y='3' width='8' height='10' fill='%2373eff7'/></svg>" />
+
+    <!-- link previews (the image is 1280 x 640, GitHub's social preview size) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Glyphwalker" />
+    <meta property="og:title" content="Glyphwalker: learn Vim in a keyboard-only adventure" />
+    <meta
+      property="og:description"
+      content="Walk a world made of text with real Vim motions, mend corrupted files in battles fought in a real Vim emulator, and play 144 holes of Vim golf. Free, in your browser."
+    />
+    <meta property="og:url" content="https://tonidezman.github.io/glyphwalker/" />
+    <meta property="og:image" content="https://tonidezman.github.io/glyphwalker/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="The Glyphwalker logo over Homerow Hamlet, where Blink stands beside a river of lettered word-stones." />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Glyphwalker: learn Vim in a keyboard-only adventure" />
+    <meta
+      name="twitter:description"
+      content="Walk a world made of text with real Vim motions, mend corrupted files in battles fought in a real Vim emulator, and play 144 holes of Vim golf. Free, in your browser."
+    />
+    <meta name="twitter:image" content="https://tonidezman.github.io/glyphwalker/og-image.png" />
+    <meta name="twitter:image:alt" content="The Glyphwalker logo over Homerow Hamlet, where Blink stands beside a river of lettered word-stones." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Glyphwalker",
+        "url": "https://tonidezman.github.io/glyphwalker/",
+        "description": "A keyboard-only browser game that teaches Vim: an adventure, battles in a real Vim emulator, Vim golf, daily katas and practice.",
+        "genre": ["Educational", "Adventure", "Puzzle"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Person", "name": "Toni Dezman" },
+        "codeRepository": "https://github.com/tonidezman/glyphwalker"
+      }
+    </script>
+
+    <!-- before the stylesheets arrive (and with no JavaScript at all) the page is the game's night, not white -->
+    <style>
+      html,
+      body {
+        background: #0d0e1a;
+      }
+      .noscript {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        color: #eef1f8;
+        font: 18px/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+      .noscript div {
+        max-width: 34em;
+        padding: 1.4em 1.6em;
+        background: #20233c;
+        border: 3px solid #1a1c2c;
+        border-radius: 8px;
+        box-shadow: inset 0 0 0 2px #454b78;
+      }
+      .noscript b {
+        color: #73eff7;
+      }
+      .noscript a {
+        color: #ffcd75;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div class="noscript">
+        <div>
+          <p><b>Glyphwalker</b> is a game that runs in your browser, and it needs JavaScript to play.</p>
+          <p>Turn JavaScript on for this page and reload it. Nothing is sent anywhere: your saves stay in this browser.</p>
+          <p><a href="https://github.com/tonidezman/glyphwalker">The source is on GitHub</a>, if you would rather run it yourself.</p>
+        </div>
+      </div>
+    </noscript>
+    <canvas id="game"></canvas>
+    <div id="ui"></div>
+    <canvas id="fx"></canvas>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

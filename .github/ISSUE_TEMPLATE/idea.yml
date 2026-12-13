@@ -1,0 +1,49 @@
+name: Idea
+description: A puzzle, a Vim feature to teach, a mode, or anything else that would make Glyphwalker better.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas big and small are welcome. For a new puzzle, include your solution: every puzzle in the game carries one, and the tests replay it through the Vim engine.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - A new puzzle, golf hole or battle challenge
+        - A Vim command or feature the game should teach
+        - The adventure (maps, story, secrets, bosses)
+        - A mode (Battle Arena, Golf Dojo, Daily Kata, Practice, Gauntlet, Profile)
+        - Accessibility or options
+        - Running or hosting the game
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would like, and how it would help someone learning Vim.
+    validations:
+      required: true
+
+  - type: textarea
+    id: puzzle
+    attributes:
+      label: Puzzle sketch (optional)
+      description: The start text, the target text and your best keys in Vim notation.
+      placeholder: |
+        Start:    teh quick fix
+        Target:   the quick fix
+        Keys:     lxp
+      render: text
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Links to Vim's help, other games, sketches or screenshots.

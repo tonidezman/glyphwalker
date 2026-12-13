@@ -1,0 +1,459 @@
+/* battle scene, encounters, hint ladder, ghost strip. Owned by one build lane; loaded after style.css so it can override it. */
+
+/* ---------- a note under the prompt: refusals, restarts, reminders ---------- */
+.b-note {
+  min-height: calc(var(--u) * 2.6);
+  margin: calc(var(--u) * -0.6) 0 calc(var(--u) * 0.5);
+  text-align: center;
+  font-size: calc(var(--u) * 2);
+  color: var(--cyan);
+  text-shadow: 0 calc(var(--u) * 0.3) 0 var(--ink);
+}
+.b-note.err {
+  color: #ff8fa0;
+}
+/* the prompt sits on a panel of its own: readable on any arena (bright sand, orange hives) and never drawn over a
+   fighter, since the fighters stand on top of the panel (see src/battle/stage.ts) */
+.b-prompt {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto calc(var(--u) * 1.2);
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 2.2) calc(var(--u) * 0.8);
+  background: rgba(16, 18, 34, 0.9);
+  border: calc(var(--u) * 0.3) solid var(--ink);
+  border-radius: calc(var(--u) * 0.8);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.25) #3b4166;
+  text-shadow: none;
+}
+.b-prompt:empty {
+  display: none;
+}
+.b-prompt .lbl {
+  vertical-align: 0.3em;
+}
+/* the pills' tiny pixel font must not inherit a text-shadow: offset by most of a glyph's height, the shadow
+   reads as a line struck through the label */
+.lbl,
+.b-prompt .lbl,
+.b-hint .lbl {
+  text-shadow: none;
+}
+/* the first-time tip is one line, whatever the window */
+.b-hint.once {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.b-prompt .dim {
+  color: var(--dim);
+}
+/* the hint and the recap sit on the battle ground itself, not on a panel: their quieter text stays readable on the
+   brightest ground (meadow: 4.7:1) */
+.b-hint .dim,
+.b-recap .dim {
+  color: #aab4d4;
+}
+
+/* ---------- the clock: reading time, untimed lessons, the ghost strip ---------- */
+.b-timer.wait i {
+  opacity: 0.6;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0 calc(var(--u) * 0.8), transparent calc(var(--u) * 0.8) calc(var(--u) * 1.6));
+}
+.battle.untimed .b-timer,
+.battle.firstkey .b-timer {
+  position: relative;
+}
+.battle.untimed .b-timer i {
+  background: var(--line);
+}
+.battle.untimed .b-timer::after,
+.battle.firstkey .b-timer.wait::after {
+  content: 'untimed';
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.1);
+  line-height: calc(var(--u) * 1.25);
+  color: var(--text);
+  letter-spacing: 0.1em;
+}
+/* Easy: the clock waits for the first key (a :hint before it does not start it either) */
+.battle.firstkey .b-timer.wait::after {
+  content: 'starts on your first key';
+}
+.battle.ghost .b-timer {
+  display: none;
+}
+.b-ghost {
+  display: none;
+}
+.battle.ghost .b-ghost {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.2);
+  min-height: calc(var(--u) * 1.8);
+  margin-bottom: calc(var(--u) * 1.6);
+}
+.b-ghost .lbl {
+  margin: 0;
+  background: var(--purple);
+}
+.b-ghost .pips {
+  display: flex;
+  flex: 1;
+  gap: calc(var(--u) * 0.3);
+}
+.b-ghost .pips i {
+  flex: 1;
+  max-width: calc(var(--u) * 3.2);
+  height: calc(var(--u) * 1.6);
+  background: #12142a;
+  border: calc(var(--u) * 0.25) solid var(--ink);
+  border-radius: calc(var(--u) * 0.3);
+}
+.b-ghost .pips i.on {
+  background: var(--purple);
+  box-shadow: 0 0 calc(var(--u) * 0.8) var(--purple);
+}
+.b-ghost .count {
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.8);
+  color: var(--dim);
+}
+
+/* ---------- hint ladder and the after-round recap ---------- */
+.b-hint .where {
+  margin-left: calc(var(--u) * 1);
+  color: var(--cyan);
+  font-size: 0.85em;
+}
+kbd.shape {
+  background: #ffe3b0;
+}
+kbd.best {
+  background: #c9f3f7;
+  box-shadow: 0 0.2em 0 #5fb7c4, 0 0.2em 0 0.09em var(--ink), 0 0 0 0.09em var(--ink);
+}
+/* the recap and the footer's help stay readable on the brightest ground (meadow: 4.7:1) */
+.b-recap {
+  min-height: calc(var(--u) * 3);
+  text-align: center;
+  font-size: calc(var(--u) * 1.8);
+  color: #aab4d4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.b-recap b {
+  color: var(--text);
+}
+.battle .b-foot {
+  color: #aab4d4;
+}
+/* the shore's sand and the Core's blank page are paler under the panel than any other ground: there the quieter
+   text takes a lighter tone (4.7:1 on the shore, 4.9:1 on the Core), still a step below the panel's main text */
+.battle.pale .b-recap,
+.battle.pale .b-hint .dim,
+.battle.pale .b-recap .dim,
+.battle.pale .b-foot {
+  color: #c8cfe6;
+}
+.r-recap {
+  margin-top: calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 1.8);
+  line-height: 2.1;
+  color: var(--dim);
+}
+.r-recap b {
+  color: var(--text);
+}
+/* the habit coach's tip after a round (the result card's .r-tip is in style.css) */
+.b-recap .tip {
+  color: var(--yellow);
+}
+/* came in under par */
+.b-recap .beat,
+.r-recap .beat {
+  color: var(--lime);
+}
+/* the defeat card: where you will wake, and with what */
+.r-card .r-wake {
+  margin: calc(var(--u) * 1.2) 0 0;
+  font-size: calc(var(--u) * 2);
+  color: var(--cyan);
+}
+.floater.heal {
+  color: var(--lime);
+}
+
+/* ---------- first meetings: a card, then a ghost at the keyboard ---------- */
+.b-card {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  background: radial-gradient(ellipse at center, rgba(13, 14, 26, 0.45), rgba(13, 14, 26, 0.8));
+}
+.b-card.show {
+  display: grid;
+}
+.r-card.lesson {
+  width: min(calc(var(--u) * 76), 92vw);
+}
+.r-card.lesson .kicker {
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: calc(var(--u) * 1.2);
+}
+.r-card.lesson h2 {
+  color: var(--yellow);
+}
+.r-card.lesson p {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.55;
+}
+.battle.demo .editor:not(.goal) {
+  box-shadow: 0 0 0 calc(var(--u) * 0.4) var(--purple);
+}
+.battle.demo .editor:not(.goal) .c.cur {
+  background: var(--purple);
+}
+.b-foot .ghost-lbl {
+  display: inline-block;
+  margin-right: calc(var(--u) * 1);
+  padding: 0.1em 0.6em;
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.2);
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--purple);
+  border-radius: calc(var(--u) * 0.4);
+}
+
+/* ---------- boss files and hydras: smaller text so a whole file fits under the fighters (never below 14px, which
+   still fits at 1280x720) ---------- */
+.battle.big .editor {
+  font-size: max(calc(var(--u) * 1.75), 14px);
+}
+.battle.big .ed-body {
+  line-height: 1.32;
+}
+.battle.big .b-prompt {
+  font-size: calc(var(--u) * 2.5);
+}
+.battle.big .b-hint {
+  min-height: calc(var(--u) * 3.2);
+  margin-top: calc(var(--u) * 0.6);
+  font-size: calc(var(--u) * 2.1);
+}
+
+/* ---------- calm mode: nothing blinks or shakes ---------- */
+.battle.calm .b-timer.low {
+  animation: none;
+  box-shadow: 0 0 0 calc(var(--u) * 0.4) var(--red);
+}
+.battle.calm .editor.shake,
+.battle.calm .editor.hurt,
+.battle.calm .c.goal {
+  animation: none;
+}
+.battle.calm .b-ghost .pips i.on {
+  box-shadow: none;
+}
+
+/* ---------- bigger text: at 150% a tall file's panel keeps the 125% unit, so the plates stay in view ---------- */
+:root[data-text-scale='150'] .battle.big .b-panel {
+  --u: calc(var(--u0) * 1.25);
+}
+/* the plates hold a name, hearts and a bar: at 150% they grow a little less than the reading text, and their
+   width never grows with the text, so they stay in the corners, clear of the fighters (see src/battle/stage.ts) */
+.b-plate {
+  min-width: calc(var(--u0) * 36);
+}
+:root[data-text-scale='150'] .b-top {
+  --u: calc(var(--u0) * 1.2);
+}
+/* a panel that would climb into the fighters' ground steps down a size (scene.ts fitPanel) */
+:root[data-text-scale='150'] .battle.tight .b-panel {
+  --u: calc(var(--u0) * 1.25);
+}
+:root[data-text-scale='150'] .battle.big.tight .b-panel,
+:root[data-text-scale='125'] .battle.tight .b-panel {
+  --u: calc(var(--u0) * 1.1);
+}
+/* the prompt is already the biggest text on screen: at 150% it grows like 125%, so a long one stays on one line
+   and leaves the fighters room to stand */
+:root[data-text-scale='150'] .battle:not(.big) .b-prompt {
+  font-size: calc(var(--u0) * 3.9);
+}
+:root[data-text-scale='150'] .battle.tight .b-prompt,
+:root[data-text-scale='125'] .battle.tight .b-prompt {
+  font-size: calc(var(--u) * 2.6);
+}
+
+/* ---------- bigger text never makes the code smaller: a tall file's code keeps at least the size a normal file's
+   has at 100% (where tall files step down to fit), and shows fewer rows instead (its panes scroll, scene.ts fitPanel) */
+:root[data-text-scale='125'] .battle.big .editor,
+:root[data-text-scale='150'] .battle.big .editor {
+  font-size: max(calc(var(--u0) * 2.55), calc(var(--u) * 1.75));
+}
+:root[data-text-scale='125'] .battle.long .editor,
+:root[data-text-scale='150'] .battle.long .editor {
+  font-size: max(calc(var(--u0) * 2.55), calc(var(--u) * 1.6));
+}
+
+/* ---------- long files: the editor scrolls, the goal shows the lines around the fault ---------- */
+.ed-body.scrolls {
+  position: relative;
+}
+.ed-thumb {
+  position: absolute;
+  right: calc(var(--u) * 0.3);
+  width: calc(var(--u) * 0.5);
+  min-height: calc(var(--u) * 1.5);
+  border-radius: calc(var(--u) * 0.3);
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+/* a weak point outside the window: a glowing edge on the side it lies */
+.ed-offscreen {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--u) * 0.5);
+  background: var(--yellow);
+  box-shadow: 0 0 calc(var(--u) * 1.2) var(--orange);
+  opacity: 0.8;
+  pointer-events: none;
+}
+.ed-offscreen.up {
+  top: 0;
+}
+.ed-offscreen.down {
+  bottom: 0;
+}
+.battle.long .editor {
+  font-size: max(calc(var(--u) * 1.6), 14px);
+}
+.battle.long .ed-body {
+  line-height: 1.28;
+}
+
+/* 'hlsearch': matches of the last search */
+.c.hl {
+  color: var(--ink);
+  background: rgba(255, 205, 117, 0.75);
+}
+.c.hl.cur {
+  background: var(--cyan);
+}
+.ed-status .rec {
+  padding: 0 calc(var(--u) * 1.2);
+  color: var(--orange);
+  font-weight: 700;
+}
+
+/* Hardcore's goal fades a few seconds into the round: plan from memory (and is back at once for the next) */
+.battle .editor.goal.recall .ed-body {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.battle .editor.goal.recall .ed-title .name::after {
+  content: ' · from memory';
+  color: var(--dim);
+}
+
+/* a veiled ghost race (Hardcore): no pips until the round is over */
+.b-ghost .veil {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.8);
+  color: var(--dim);
+  letter-spacing: 0.06em;
+}
+.b-ghost.over .count {
+  color: var(--text);
+}
+
+/* ---------- a line wider than its pane scrolls sideways (src/ui/editor.ts): a bar marks the side text is cut off,
+   red where a fault is hidden there (lime in the goal pane: a missing character), yellow where a weak point is ---------- */
+.line.more-l,
+.line.more-r {
+  position: relative;
+}
+.line.more-l::before,
+.line.more-r::after {
+  content: '';
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  width: calc(var(--u) * 0.45);
+  border-radius: calc(var(--u) * 0.3);
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+}
+.line.more-l::before {
+  left: 2.5ch;
+}
+.line.more-r::after {
+  right: 0;
+}
+.line.mark-l::before,
+.line.mark-r::after {
+  background: var(--red);
+  box-shadow: 0 0 calc(var(--u) * 0.8) var(--red);
+}
+.editor.goal .line.mark-l::before,
+.editor.goal .line.mark-r::after {
+  background: var(--lime);
+  box-shadow: 0 0 calc(var(--u) * 0.8) var(--lime);
+}
+.line.goal-l::before,
+.line.goal-r::after {
+  background: var(--yellow);
+  box-shadow: 0 0 calc(var(--u) * 0.8) var(--orange);
+}
+
+/* ---------- final bosses: a red name plate, and phase intros that read like a threat ---------- */
+.battle.final .b-plate.enemy .nm {
+  color: #ff8fa0;
+}
+.b-announce.dire .big {
+  color: #ff5d73;
+  text-shadow:
+    calc(var(--u) * 0.4) 0 0 rgba(90, 210, 255, 0.55),
+    calc(var(--u) * -0.4) 0 0 rgba(255, 60, 90, 0.55),
+    0 calc(var(--u) * 0.6) 0 var(--ink);
+}
+.b-announce.dire .small {
+  font-style: italic;
+  color: #f3e6ff;
+}
+.battle:not(.calm) .b-announce.dire.show .big {
+  animation: dire-tear 0.9s steps(6) 1;
+}
+@keyframes dire-tear {
+  0% {
+    clip-path: inset(0 0 60% 0);
+    transform: translateX(calc(var(--u) * -1));
+  }
+  35% {
+    clip-path: inset(40% 0 20% 0);
+    transform: translateX(calc(var(--u) * 1));
+  }
+  70% {
+    clip-path: inset(10% 0 50% 0);
+    transform: translateX(calc(var(--u) * -0.5));
+  }
+  100% {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+.battle .b-announce.dire.show {
+  animation-duration: 2.6s;
+}

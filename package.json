@@ -1,0 +1,56 @@
+{
+  "name": "glyphwalker",
+  "version": "1.0.0",
+  "description": "A keyboard-only browser adventure that teaches Vim: cross the world with motions, repair bugs with real Vim edits, and golf your keystrokes.",
+  "keywords": [
+    "vim",
+    "learn-vim",
+    "vim-tutorial",
+    "vim-motions",
+    "vim-game",
+    "game",
+    "browser-game",
+    "keyboard",
+    "education",
+    "pixel-art",
+    "typescript",
+    "vite"
+  ],
+  "homepage": "https://tonidezman.github.io/glyphwalker/",
+  "bugs": {
+    "url": "https://github.com/tonidezman/glyphwalker/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tonidezman/glyphwalker.git"
+  },
+  "license": "MIT",
+  "author": "Toni Dezman (https://github.com/tonidezman)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "allowScripts": {
+    "fsevents": false
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "npm run build && vite preview",
+    "test": "vitest run",
+    "test:ui": "node tools/ui-check.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

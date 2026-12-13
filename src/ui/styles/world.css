@@ -1,0 +1,416 @@
+/* world HUD and overlays. Owned by one build lane; loaded after style.css so it can override it. */
+
+/* a hazard hit: a brief red edge around the screen (never in calm mode; the scene skips it) */
+.world-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.world-ui > * {
+  pointer-events: auto;
+}
+.world-ui.hurt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 calc(var(--u) * 14) rgba(177, 62, 83, 0.75);
+  animation: world-hurt 0.45s ease-out forwards;
+}
+@keyframes world-hurt {
+  to {
+    opacity: 0;
+  }
+}
+
+/* "." hint on a teacher's reminder: the whole lesson again */
+.dialog .again {
+  position: absolute;
+  right: calc(var(--u) * 6);
+  bottom: calc(var(--u) * -2.2);
+  padding: calc(var(--u) * 0.4) calc(var(--u) * 1.2);
+  font-size: calc(var(--u) * 1.9);
+  color: var(--text);
+  background: var(--ink);
+  border: calc(var(--u) * 0.3) solid #000;
+  border-radius: calc(var(--u) * 0.6);
+  white-space: nowrap;
+}
+.dialog .again kbd {
+  margin-right: calc(var(--u) * 0.6);
+}
+
+/* grimoire: a missing page shows only its kind and the region to search */
+.g-list li.locked {
+  display: flex;
+  align-items: center;
+  letter-spacing: normal;
+}
+.g-list li.locked .q {
+  letter-spacing: 0.2em;
+}
+.g-list li.locked .dot {
+  opacity: 0.45;
+}
+.g-list li.locked .where {
+  margin-left: auto;
+  padding-left: calc(var(--u) * 1.2);
+  font-size: calc(var(--u) * 1.9);
+  color: #6f78a8;
+  letter-spacing: 0.02em;
+}
+
+/* the grimoire holds both acts' pages now: the list scrolls, the page stays put */
+.g-list {
+  max-height: calc(var(--u) * 50);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5178 transparent;
+}
+
+/* a card or the grimoire never runs off the screen (big text in a 16:9 window, a rune with many keys): the box is
+   capped at the window and only its middle gives way and scrolls (the card's key table with j k, the grimoire's
+   list and page with Ctrl-d Ctrl-u), so the label, the title and the footer always show */
+.card-wrap > .card,
+.grimoire {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--u) * 4);
+}
+/* the rays are in the flow (relative, with margins that cancel their size): they must not take the shrinking */
+.card-wrap > .card .card-rays {
+  flex-shrink: 0;
+}
+/* a column keeps its children's margins apart where a block let them collapse: these keep the card's gaps */
+.card-wrap > .card .card-big {
+  margin-bottom: 0;
+}
+.card-wrap > .card p + .card-foot {
+  margin-top: calc(var(--u) * 0.4);
+}
+.card-keys {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5178 transparent;
+}
+.card-keys table.keys {
+  margin-bottom: 0;
+}
+/* a key table cut short fades out at the cut (and can scroll its last row clear of the fade) */
+.card-wrap.scrolls .card-keys {
+  padding-bottom: calc(var(--u) * 1.6);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u) * 2.4), transparent);
+}
+.grimoire .g-cols {
+  min-height: min(calc(var(--u) * 46), calc(100vh - var(--u) * 26));
+  grid-template-rows: minmax(0, 1fr);
+}
+.grimoire .g-list,
+.grimoire .g-page {
+  min-height: 0;
+}
+.grimoire .g-page {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5178 transparent;
+}
+/* the scroll keys are named only where there is something to scroll */
+.card-wrap:not(.scrolls) .card-foot .more,
+.grimoire-wrap:not(.scrolls) .g-foot .more {
+  display: none;
+}
+
+/* endings: Act I points at the stairs, Act II is a night with pages in the air */
+.ending .e-next {
+  font-size: calc(var(--u) * 2.4);
+  color: var(--yellow);
+}
+.ending .e-next em {
+  color: var(--cyan);
+  font-style: normal;
+}
+.ending .card-foot .gap {
+  display: inline-block;
+  width: calc(var(--u) * 3);
+}
+.ending.act2 h1 {
+  color: #d8d0ff;
+}
+.ending.act2 .e-label {
+  color: var(--cyan);
+}
+/* every stat an ending shows stays on the card: in big text they wrap rather than run off its sides (and a card
+   too tall for the window is fitted by EndingScene.fit) */
+.ending .r-stats {
+  flex-wrap: wrap;
+  column-gap: calc(var(--u) * 3.5);
+  row-gap: calc(var(--u) * 1.6);
+}
+/* the true ending: the page beneath the world, written at last */
+.ending.act3 h1 {
+  color: #f4f4f4;
+  text-shadow: 0 0 calc(var(--u) * 2) rgba(115, 239, 247, 0.6);
+}
+.ending.act3 .e-label {
+  color: var(--cyan);
+}
+.ending.act3 p code {
+  color: var(--orange);
+}
+
+/* at a lectern the status line is the room's buffer: a cyan edge says the keys go to the stones */
+.statusline.lectern {
+  box-shadow: inset 0 calc(var(--u) * 0.3) 0 rgba(115, 239, 247, 0.65);
+}
+.statusline.lectern .area::before {
+  content: '\270E';
+  margin-right: calc(var(--u) * 0.8);
+  color: var(--cyan);
+}
+
+/* recording a dance: Vim's own words, bottom left */
+.statusline .rec {
+  color: var(--orange);
+  font-weight: 700;
+}
+.statusline .rec::before {
+  content: '';
+  width: calc(var(--u) * 1.2);
+  height: calc(var(--u) * 1.2);
+  margin-right: calc(var(--u) * 0.8);
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 calc(var(--u) * 0.8) var(--red);
+}
+
+/* a status line too wide for the window (big text, many hearts, both acts' runes) is drawn compact by the scene:
+   the hearts as a count, no innate h j k l. Past that only the rune bar gives way, at its start (the oldest
+   runes), so the mode, the hearts and the position always stay on screen */
+.statusline.compact > * {
+  flex-shrink: 0;
+}
+.statusline.compact .runes {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  justify-content: flex-end;
+}
+.statusline.compact .runes.cut {
+  mask-image: linear-gradient(to right, transparent calc(var(--u) * 1.6), #000 calc(var(--u) * 6));
+}
+/* the keycaps keep their width (`:norm` is five keys wide): the bar gives way by losing runes at its start, never by
+   squeezing them */
+.statusline.compact .runes kbd {
+  flex-shrink: 0;
+}
+.statusline .hearts .count {
+  margin-left: calc(var(--u) * 0.6);
+  font-family: var(--ui);
+  font-size: calc(var(--u) * 2.4);
+  color: var(--text);
+}
+
+/* toasts that list keys (:registers, a recorded dance) */
+.toast .dim {
+  color: var(--dim);
+}
+
+/* the hero is in the top third of the view: toasts drop to the bottom, just above the status line */
+.world-ui .toasts.low {
+  top: auto;
+  bottom: calc(var(--u) * 8);
+  flex-direction: column-reverse;
+}
+/* at a lectern the toasts keep to the top edge, and the camera frames the room and the hero below them; they may be
+   wider than half the window (where left: 50% would stop them), so a long hint takes fewer lines, but stay clear of
+   the achievement banners in the top right corner (learn.css) */
+.world-ui .toasts.top {
+  top: calc(var(--u0) * 1.6);
+  bottom: auto;
+  flex-direction: column;
+  width: max-content;
+  max-width: max(50vw, calc(100vw - var(--u) * 68));
+}
+
+/* the grimoire's running count of secrets */
+.g-secrets {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 0.8);
+  padding-top: calc(var(--u) * 1.4);
+  font-size: calc(var(--u) * 2.1);
+  color: #c9d0e6;
+}
+.g-secrets b {
+  color: var(--yellow);
+}
+.g-secrets .dim {
+  margin-left: auto;
+  font-size: calc(var(--u) * 1.8);
+  color: var(--dim);
+}
+
+/* the world map (:map) and the region list (:ls) */
+.worldmap-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, rgba(13, 14, 26, 0.55), rgba(13, 14, 26, 0.86));
+  animation: fade-in 0.25s;
+}
+.worldmap {
+  width: min(calc(var(--u) * 120), 94vw);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: calc(var(--u) * 0.35) solid var(--ink);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.3) #454b78, inset 0 calc(var(--u) * 0.6) 0 rgba(255, 255, 255, 0.06), 0 calc(var(--u) * 0.9) 0 rgba(8, 9, 24, 0.45);
+  border-radius: calc(var(--u) * 0.8);
+  animation: card-in 0.3s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.wm-field {
+  position: relative;
+  width: 100%;
+  margin-top: calc(var(--u) * 2.4);
+}
+.wm-roads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.wm-roads line {
+  stroke: #4a5178;
+  stroke-width: 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.wm-region {
+  position: absolute;
+  padding: calc(var(--u) * 0.9) calc(var(--u) * 1.4);
+}
+.wm-box {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 0.8);
+  padding: calc(var(--u) * 0.6);
+  text-align: center;
+  background: #2b3050;
+  border: calc(var(--u) * 0.3) solid #454b78;
+  border-radius: calc(var(--u) * 0.8);
+}
+.wm-region.act2 .wm-box {
+  background: #2c2a4e;
+}
+/* the Undertext's page: raw text, ruled like paper */
+.wm-region.act3 .wm-box {
+  background: repeating-linear-gradient(to bottom, #182038 0 calc(var(--u) * 1.6), #1f2a48 calc(var(--u) * 1.6) calc(var(--u) * 1.7));
+  border-color: #3a4a7a;
+}
+.wm-region.here .wm-box {
+  border-color: var(--cyan);
+  animation: wm-here 1.8s ease-in-out infinite;
+}
+@keyframes wm-here {
+  50% {
+    box-shadow: 0 0 calc(var(--u) * 2) rgba(115, 239, 247, 0.45);
+  }
+}
+.wm-region.unseen .wm-box {
+  background: rgba(43, 48, 80, 0.35);
+  border-style: dashed;
+  color: var(--dim);
+}
+.wm-region.unseen .q {
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 3);
+}
+.wm-name {
+  font-family: var(--ui);
+  font-size: calc(var(--u) * 2.3);
+  line-height: 1.1;
+}
+.wm-region.here .wm-name {
+  color: var(--cyan);
+}
+.wm-you {
+  height: calc(var(--u) * 2.8);
+  margin-right: calc(var(--u) * 0.6);
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+.wm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--u) * 0.4) calc(var(--u) * 1.2);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.7);
+  color: var(--dim);
+}
+.wm-stats .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.35);
+}
+.wm-stats .chip.done {
+  color: var(--yellow);
+}
+.wm-stats img {
+  height: calc(var(--u) * 2);
+  image-rendering: pixelated;
+}
+.wm-stats .sq {
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.4);
+  color: var(--purple);
+}
+/* the list of every region (three acts of them) is capped by the window, as the grimoire is, and scrolls */
+.worldmap.list {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--u) * 4);
+}
+.wm-ls-wrap {
+  min-height: 0;
+  margin-top: calc(var(--u) * 2.4);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #4a5178 transparent;
+}
+.worldmap-wrap:not(.scrolls) .g-foot .more {
+  display: none;
+}
+.wm-ls {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 2.1);
+}
+.wm-ls td {
+  padding: calc(var(--u) * 0.5) calc(var(--u) * 1.2);
+  white-space: nowrap;
+}
+.wm-ls tr.h td {
+  font-size: calc(var(--u) * 1.7);
+  color: var(--dim);
+}
+.wm-ls td.n {
+  text-align: right;
+  color: var(--dim);
+}
+.wm-ls td.f {
+  color: var(--yellow);
+}
+.wm-ls tr.here {
+  color: var(--cyan);
+}
+.wm-ls tr.unseen {
+  color: var(--dim);
+}

@@ -1,0 +1,139 @@
+/*
+ * The colour-blind palette: Options → Colours → Colour-blind puts data-palette="cb" on <html> (rules/display.ts).
+ * Owned by the platform lane and loaded after every other sheet, so it overrides them without touching them.
+ *
+ * Nothing that carries meaning is told apart by red against green alone. Red becomes orange and green becomes
+ * blue (the Okabe–Ito pair that every common kind of colour blindness keeps apart), and the marks that matter
+ * carry a second cue besides colour: a wrong character is struck through, a missing one is dotted underneath, a
+ * selection is framed, a medal names its metal, a clock running low is striped, and the bar marking a fault
+ * beyond the edge of a long line is dashed.
+ */
+:root[data-palette='cb'] {
+  /* every sheet's red (wrong, hurt, low, Hardcore) and green (right, healed, plenty, Easy) */
+  --red: #e69f00;
+  --lime: #56b4e9;
+  --cb-bad-text: #ffd889;
+  --cb-bad-tint: rgba(230, 159, 0, 0.3);
+  --cb-need-text: #c4e6fa;
+  --cb-need-tint: rgba(86, 180, 233, 0.22);
+  --cb-select: #cc79a7;
+  /* the four difficulties stay four colours (they would otherwise follow green and red into blue and orange,
+     next to Medium's cyan and Hard's orange) */
+  --mode-easy: #35c4a0;
+  --mode-hardcore: #e08fd0;
+}
+
+/* Vim's NORMAL badge would turn the blue of INSERT: it goes a neutral light instead (the badge names its mode) */
+:root[data-palette='cb'] .mode.normal,
+:root[data-palette='cb'] .statusline .mode:not(.insert):not(.visual):not(.vline):not(.vblock):not(.cmdline) {
+  background: #dfe4f2;
+}
+
+/* ---------- the diff in the panes: wrong (struck through, orange) and missing (dotted, blue) ---------- */
+:root[data-palette='cb'] .c.bad {
+  color: var(--cb-bad-text);
+  background: var(--cb-bad-tint);
+  box-shadow: inset 0 -0.14em 0 var(--red);
+  text-decoration: line-through 0.12em var(--red);
+}
+:root[data-palette='cb'] .c.need {
+  color: var(--cb-need-text);
+  /* a dotted underline, drawn as a row of dots so it takes no room */
+  background: radial-gradient(circle, var(--lime) 0.06em, transparent 0.075em) 0 100% / 0.28em 0.2em repeat-x, var(--cb-need-tint);
+  box-shadow: none;
+}
+:root[data-palette='cb'] .c.cur.bad {
+  background: #ffd27a;
+}
+:root[data-palette='cb'] .c.cur.ins.bad {
+  color: var(--cb-bad-text);
+  background: var(--cb-bad-tint);
+}
+
+/* ---------- a Visual selection: purple, and framed above and below so it reads without its colour ---------- */
+:root[data-palette='cb'] .c.sel {
+  background: rgba(204, 121, 167, 0.42);
+  box-shadow: inset 0 0.09em 0 var(--cb-select), inset 0 -0.09em 0 var(--cb-select);
+}
+
+/* ---------- the bar at the cut-off edge of a long line: a fault hidden there (orange; blue in the goal pane, a
+   missing character) is dashed, so it never reads as the solid yellow bar of a weak point ---------- */
+:root[data-palette='cb'] .line.mark-l::before,
+:root[data-palette='cb'] .line.mark-r::after {
+  background: repeating-linear-gradient(180deg, var(--red) 0 0.28em, transparent 0.28em 0.45em);
+}
+:root[data-palette='cb'] .editor.goal .line.mark-l::before,
+:root[data-palette='cb'] .editor.goal .line.mark-r::after {
+  background: repeating-linear-gradient(180deg, var(--lime) 0 0.28em, transparent 0.28em 0.45em);
+}
+
+/* ---------- medals: each names its metal ---------- */
+:root[data-palette='cb'] .medal:not(.none) {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+}
+:root[data-palette='cb'] .medal:not(.none)::after {
+  content: 'G';
+  color: var(--ink);
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: calc(var(--u) * 1.5);
+  line-height: 1;
+}
+:root[data-palette='cb'] .medal.silver::after {
+  content: 'S';
+}
+:root[data-palette='cb'] .medal.bronze::after {
+  content: 'B';
+}
+:root[data-palette='cb'] .medal.ace::after {
+  content: 'A';
+}
+:root[data-palette='cb'] .big-medal i {
+  display: grid;
+  place-items: center;
+}
+:root[data-palette='cb'] .big-medal i::after {
+  content: 'GOLD';
+  color: var(--ink);
+  font-family: var(--pixel);
+  font-style: normal;
+  font-size: calc(var(--u) * 1.4);
+}
+:root[data-palette='cb'] .big-medal.silver i::after {
+  content: 'SILVER';
+}
+:root[data-palette='cb'] .big-medal.bronze i::after {
+  content: 'BRONZE';
+}
+:root[data-palette='cb'] .big-medal.ace i::after {
+  content: 'ACE';
+}
+
+/* ---------- clocks: orange to blue, and striped once time runs low (calm mode stops only the pulse) ---------- */
+:root[data-palette='cb'] .b-timer.low {
+  position: relative;
+}
+:root[data-palette='cb'] .b-timer.low::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, rgba(13, 14, 26, 0.55) 0 calc(var(--u) * 0.6), transparent calc(var(--u) * 0.6) calc(var(--u) * 1.2));
+  pointer-events: none;
+}
+:root[data-palette='cb'] .pr-kicker b.low {
+  text-decoration: underline wavy;
+}
+
+/* ---------- hearts and hurts: the hero's hearts keep their shapes (full, half, hollow); the reds go orange ---------- */
+:root[data-palette='cb'] .floater.hurt {
+  color: #ffc861;
+}
+:root[data-palette='cb'] .hpbar i {
+  background: linear-gradient(180deg, #ffd27a, var(--red) 55%, #9a6a00);
+}
+:root[data-palette='cb'] .d-warn {
+  color: #ffe9bf;
+  background: rgba(120, 80, 0, 0.88);
+}

@@ -1,0 +1,670 @@
+/** Words of the world: grimoire chapters, NPC dialogue, toasts. */
+
+export interface Scroll {
+  id: string;
+  title: string;
+  kind: 'rune' | 'scroll';
+  /** A bonus page found only in a secret vault (not part of any start kit). */
+  bonus?: boolean;
+  blurb: string;
+  keys: [string, string][];
+}
+
+export const SCROLLS: Scroll[] = [
+  {
+    id: 'basics',
+    title: 'Walking the Home Row',
+    kind: 'rune',
+    blurb: 'Your fingers never leave home. The four keys under your right hand move you through the world.',
+    keys: [
+      ['h', 'step west'],
+      ['j', 'step south'],
+      ['k', 'step north'],
+      ['l', 'step east'],
+      ['5j', 'a number repeats any motion'],
+      [':help', 'open this grimoire'],
+    ],
+  },
+  {
+    id: 'edits',
+    title: 'First Edits',
+    kind: 'scroll',
+    blurb: 'Bugs scramble text. In Normal mode every key is a command; Insert mode is only for typing.',
+    keys: [
+      ['x', 'delete the character under the cursor'],
+      ['i', 'insert before the cursor'],
+      ['a', 'append after the cursor'],
+      ['Esc', 'return to Normal mode'],
+      ['u', 'undo'],
+    ],
+  },
+  {
+    id: 'words',
+    title: 'Word Boots',
+    kind: 'rune',
+    blurb: 'Leap from word to word. Rune-stones spell words, and these boots carry you across the gaps between them.',
+    keys: [
+      ['w', 'leap to the start of the next word'],
+      ['b', 'leap back to the start of a word'],
+      ['e', 'leap to the end of a word'],
+      ['3w', 'three words in a single bound'],
+      ['W  B  E', 'the same by WORD: everything up to the next space, punctuation and all'],
+    ],
+  },
+  {
+    id: 'fixes',
+    title: 'Precise Fixes',
+    kind: 'scroll',
+    blurb: "Don't delete and retype what a single stroke can mend.",
+    keys: [
+      ['r', 'replace one character'],
+      ['~', 'flip the case of a character'],
+      ['A', 'append at the end of the line'],
+      ['I', 'insert at the start of the line'],
+      ['o', 'open a new line below'],
+      ['O', 'open a new line above'],
+    ],
+  },
+  {
+    id: 'blade',
+    title: 'The Delete Blade',
+    kind: 'rune',
+    blurb: 'In a buffer, x deletes a character. Out here it does much the same to thorns. Face them and strike.',
+    keys: [['x', 'slash whatever is in front of you']],
+  },
+  {
+    id: 'dash',
+    title: 'Line Dash',
+    kind: 'rune',
+    blurb: 'Rush to the very start or end of the line. Mire swallows anyone who walks, but it cannot catch a dash.',
+    keys: [
+      ['0', 'dash to the start of the line'],
+      ['$', 'dash to the end of the line'],
+      ['^', 'in a buffer: first non-blank character'],
+    ],
+  },
+  {
+    id: 'operators',
+    title: 'Operators',
+    kind: 'scroll',
+    blurb: 'A verb and a place to apply it. Learn the grammar once and every motion you know becomes an edit.',
+    keys: [
+      ['dw', 'delete a word'],
+      ['d$', 'delete to end of line (also D)'],
+      ['dd', 'delete the whole line'],
+      ['cw', 'change a word (delete, then type)'],
+      ['cc', 'change the whole line (C: to end of line)'],
+      ['.', 'repeat the last change'],
+    ],
+  },
+  {
+    id: 'vertical',
+    title: 'Top & Bottom',
+    kind: 'rune',
+    blurb: 'A dash for the other axis. In a buffer these fly to the first and last line.',
+    keys: [
+      ['gg', 'dash to the top'],
+      ['G', 'dash to the bottom'],
+      ['3G', 'in a buffer: jump to line 3'],
+    ],
+  },
+  {
+    id: 'seek',
+    title: "Seeker's Eye",
+    kind: 'rune',
+    blurb: 'Name a glyph and land on it. The surest way onto one particular stone in the middle of a word.',
+    keys: [
+      ['f{c}', 'leap onto the next {c}'],
+      ['t{c}', 'leap to just before the next {c}'],
+      ['F  T', 'the same, backwards'],
+      [';', 'repeat the last seek'],
+      [',', 'repeat it in reverse'],
+    ],
+  },
+  {
+    id: 'objects',
+    title: 'Text Objects',
+    kind: 'scroll',
+    blurb: "Stop counting characters. Name the thing you mean, from anywhere inside it.",
+    keys: [
+      ['ciw', 'change the word under the cursor'],
+      ['ci"', 'change inside the quotes'],
+      ['di(', 'delete inside the parentheses'],
+      ['da(', '...and the parentheses too'],
+      ['yiw', 'yank (copy) a word'],
+      ['p  P', 'put after / before the cursor'],
+    ],
+  },
+  {
+    id: 'match',
+    title: 'The Matching Rune',
+    kind: 'rune',
+    blurb: 'Every bracket has a partner. Stand on one, and this rune carries you to the other.',
+    keys: [['%', 'jump to the matching bracket']],
+  },
+  /* ---------- bonus pages, hidden in vaults for players who come back with later runes ---------- */
+  {
+    id: 'swaps',
+    bonus: true,
+    title: 'Small Wonders',
+    kind: 'scroll',
+    blurb: 'Tiny spells that save a lot of typing. Each one is a habit worth keeping.',
+    keys: [
+      ['xp', 'swap two characters (teh becomes the)'],
+      ['ddp', 'swap a line with the one below it'],
+      ['J', 'join the next line onto this one'],
+      ['Ctrl-A', 'add one to the number under or after the cursor'],
+      ['Ctrl-X', 'subtract one from it'],
+    ],
+  },
+  {
+    id: 'search',
+    bonus: true,
+    title: 'The Lantern',
+    kind: 'scroll',
+    blurb: 'Why walk to a word when you can name it? Searching is the longest leap there is.',
+    keys: [
+      ['/text', 'search forward for text (then Enter)'],
+      ['?text', 'search backward'],
+      ['n', 'next match'],
+      ['N', 'previous match'],
+      ['*', 'search for the word under the cursor'],
+      ['#', 'the same, backward'],
+    ],
+  },
+  {
+    id: 'visual',
+    bonus: true,
+    title: 'The Glass of Selection',
+    kind: 'scroll',
+    blurb: 'Hold the text up to the light first, then decide what to do with it.',
+    keys: [
+      ['v', 'select characters as you move'],
+      ['V', 'select whole lines'],
+      ['d  c  y', 'delete, change or yank the selection'],
+      ['>', 'indent it'],
+      ['u  U', 'make it lowercase or uppercase'],
+    ],
+  },
+  {
+    id: 'macros',
+    bonus: true,
+    title: 'The Echo Stone',
+    kind: 'scroll',
+    blurb: 'Do it once, slowly. Then let the stone do it again, and again.',
+    keys: [
+      ['qa', 'start recording keys into register a'],
+      ['q', 'stop recording'],
+      ['@a', 'play register a back'],
+      ['@@', 'play the last macro again'],
+      ['3@a', 'play it three times'],
+    ],
+  },
+  /* ---------- Act II: the Scriptorium's runes ---------- */
+  {
+    id: 'stanza',
+    title: 'Stanza Stride',
+    kind: 'rune',
+    blurb: 'Where `w` hops words along a row, `}` vaults a whole run of stones down your column and lands on the first open tile past it. Low things are no bother; walls and trees still are.',
+    keys: [
+      ['}', 'leap down past the next run of stones'],
+      ['{', 'the same, upward'],
+      ['2}', 'two runs in one bound'],
+      ['}  {', 'in a buffer: to the next or previous empty line'],
+    ],
+  },
+  {
+    id: 'waymarks',
+    title: 'The Waymarks',
+    kind: 'rune',
+    blurb: 'Drop a mark and you can always come back to it in one jump, from anywhere in the land. A capital mark works from any land at all.',
+    keys: [
+      ['ma', 'drop mark a where you stand (any letter a to z)'],
+      ['`a', 'jump back to mark a'],
+      ["'a", 'the same out here; in a buffer, the first non-blank of its line'],
+      ["''", 'back to where you stood before your last jump'],
+      ['mA', 'a capital mark: jump to it from another land'],
+      [':marks', 'list the marks you have dropped'],
+    ],
+  },
+  {
+    id: 'searchlight',
+    title: 'Searchlight',
+    kind: 'rune',
+    blurb: 'Name a word and blink to the next stones that spell it, anywhere in this land. Search wraps around the edge, and an ember at the start of a match still burns.',
+    keys: [
+      ['/', 'type a word, then Enter: blink to the next match'],
+      ['n', 'the next match'],
+      ['N', 'the match before'],
+      ['?', 'search backward'],
+      ['*  #', 'the word you stand on, forward or back'],
+      ['/ab/e', 'land on the last stone of the match instead'],
+      ['3/ab', 'a count skips to the third match'],
+    ],
+  },
+  {
+    id: 'dance',
+    title: 'The Waggle Dance',
+    kind: 'rune',
+    blurb:
+      'A bee who finds a road dances it, and the hive flies it after her. Record your moves once and play them back as often as you like. Drones copy a dance played back where they can see it, but never a plain walk, and a dance stops at its first stumble.',
+    keys: [
+      ['qa', 'record your moves into register a'],
+      ['q', 'stop recording'],
+      ['@a', 'play register a back, from where you stand'],
+      ['@@', 'play the last dance again'],
+      ['4@a', 'four times over'],
+      ['qA', 'record more onto the end of a'],
+      [':reg', 'show the dances you have recorded'],
+    ],
+  },
+  /* ---------- Act II: what the wing teachers know ---------- */
+  {
+    id: 'counts',
+    title: 'The Abacus',
+    kind: 'scroll',
+    blurb: 'A number in front multiplies almost anything. Count first, then strike once.',
+    keys: [
+      ['3x', 'delete three characters'],
+      ['d3w', 'delete three words (3dw does the same)'],
+      ['2dd', 'delete two lines'],
+      ['4~', 'flip the case of four characters'],
+      ['3J', 'join three lines into one'],
+      ['10 Ctrl-A', 'add ten to the number under or after the cursor'],
+    ],
+  },
+  {
+    id: 'dot',
+    title: 'The Echo',
+    kind: 'scroll',
+    blurb: 'Make a change once, and make it well. Then `.` makes it again wherever you stand, as often as you like.',
+    keys: [
+      ['.', 'repeat the last change'],
+      ['j.', 'move, then repeat: the dot does not care where you are'],
+      ['3.', 'repeat it with a new count'],
+      ['A;', 'append to a line, Esc, then . on every line that needs it'],
+      ['cw', 'a change worth repeating: w then . changes the next word'],
+      ['u', 'undo, when the echo went one too far'],
+    ],
+  },
+  {
+    id: 'grep',
+    title: 'The Grep Net',
+    kind: 'scroll',
+    blurb: 'A search is a motion like any other, so operators ride it. And `gn` grabs the next match, ready to change.',
+    keys: [
+      ['d/three', 'delete up to the next "three" (press Enter)'],
+      ['cgn', 'change the next match; then . changes the one after'],
+      ['n  N', 'next and previous match'],
+      [':g/log/d', 'delete every line that matches'],
+      [':v/gold/d', 'delete every line that does not'],
+      [':%s/a/b/g', 'replace every a with b, on every line'],
+    ],
+  },
+  {
+    id: 'loops',
+    title: 'Hive Rules',
+    kind: 'scroll',
+    blurb: 'A macro is only keys in a register. Record it once, then play it back: with a count, on a range, or after more recording.',
+    keys: [
+      ['qa', 'record into register a (q stops)'],
+      ['@a', 'play it back'],
+      ['5@a', 'play it five times; it stops at the first failure'],
+      ['qA', 'record more keys onto the end of a'],
+      [':%norm @a', 'play it once on every line'],
+      ['@:', 'repeat the last : command'],
+    ],
+  },
+  {
+    id: 'registers',
+    title: 'The Cipher Book',
+    kind: 'scroll',
+    blurb: 'Every yank and delete lands in a register. Name one and it is yours: nothing else will touch it.',
+    keys: [
+      ['"ayy', 'yank a line into register a'],
+      ['"ap', 'put register a'],
+      ['"Ayy', 'add a line to the end of register a'],
+      ['"0p', 'put the last yank, even after a delete'],
+      ['"_dd', 'delete into the black hole: no register changes'],
+      ['Ctrl-R a', 'in Insert mode: type out register a'],
+    ],
+  },
+  /* ---------- Act II bonus pages ---------- */
+  {
+    id: 'memory',
+    bonus: true,
+    title: 'The Long Memory',
+    kind: 'scroll',
+    blurb: 'Vim forgets nothing you did. These take you back to it.',
+    keys: [
+      ['u', 'undo'],
+      ['Ctrl-R', 'redo what you undid'],
+      ['g;', 'jump back to your last change'],
+      ['gi', 'insert again where you last stopped typing'],
+      ['gv', 'select the last selection again'],
+    ],
+  },
+  {
+    id: 'case',
+    bonus: true,
+    title: 'Changing Hands',
+    kind: 'scroll',
+    blurb: 'Case is an operator too, so it takes any motion or text object.',
+    keys: [
+      ['gUiw', 'uppercase the word'],
+      ['guu', 'lowercase the whole line'],
+      ['gUU', 'uppercase the whole line'],
+      ['g~w', 'flip the case to the end of the word'],
+      ['~', 'flip one character and step on'],
+    ],
+  },
+  {
+    id: 'ampersand',
+    bonus: true,
+    title: 'The Ampersand',
+    kind: 'scroll',
+    blurb: 'A substitution is worth keeping. Vim keeps it for you.',
+    keys: [
+      [':s/a/b/', 'replace the first a on this line'],
+      ['&', 'do that same substitution on this line'],
+      ['g&', 'do it on every line'],
+      [':s//c/', 'an empty pattern means the last one you searched'],
+    ],
+  },
+  {
+    id: 'ranges',
+    bonus: true,
+    title: 'Marked Ranges',
+    kind: 'scroll',
+    blurb: 'A mark is also a place to stop. Operators and commands can reach right up to one.',
+    keys: [
+      ["d'a", 'delete every line from here to mark a'],
+      ["y'a", 'yank them instead'],
+      [":'a,'bd", 'delete from mark a to mark b'],
+      [":'a,$d", 'delete from mark a to the last line'],
+    ],
+  },
+  /* ---------- Act III: the runes that edit the land, at a lectern ---------- */
+  {
+    id: 'silk',
+    title: 'Selection Silk',
+    kind: 'rune',
+    blurb: 'At a lectern a selection is your hand on the stones: hold them, then tell them what to become. Capitals are raised stones, walls; lower case is floor.',
+    keys: [
+      ['Enter', 'facing a lectern: step up to its room'],
+      ['v  V  Ctrl-V', 'hold stones, whole lines, or a block'],
+      ['u  U  ~', 'lower, raise or flip what you hold'],
+      ['r-', 'turn every stone you hold into a -'],
+      ['Esc', 'step back from the lectern'],
+      [':e!', 'every stone back as the room was found'],
+    ],
+  },
+  {
+    id: 'chain',
+    title: 'Range Chain',
+    kind: 'rune',
+    blurb: 'Every row of a room is a numbered line, counted from its top. Name the lines and they move, copy or go.',
+    keys: [
+      [':3,6d', 'delete lines three to six'],
+      [':1m5', 'move line one below line five'],
+      [':1t1', 'copy line one below itself'],
+      [':.,+2d', 'this line and the two below'],
+      [":'a,'bd", 'from mark a to mark b'],
+    ],
+  },
+  {
+    id: 'shifting',
+    title: 'Shifting Quill',
+    kind: 'rune',
+    blurb: 'Rewrite the words the stones spell. A door that reads SHUT is shut; make it read OPEN and it lets you through.',
+    keys: [
+      [':s/SHUT/OPEN/', 'the first SHUT on this line'],
+      [':%s/a/b/g', 'every a on every line'],
+      ['&', 'the same substitution again, here'],
+    ],
+  },
+  {
+    id: 'bell',
+    title: 'Wide Bell',
+    kind: 'rune',
+    blurb: 'Ring it once and every line that matches hears it, wherever it is. A line with an ember in it burns: the bell can clear them all.',
+    keys: [
+      [':g/ember/d', 'delete every line with ember in it'],
+      [':v/safe/d', 'delete every line without safe'],
+      [':g/plank/m0', 'move every matching line to the top'],
+    ],
+  },
+  {
+    id: 'clockwork',
+    title: 'Clockwork Key',
+    kind: 'rune',
+    blurb: 'Wind it, and Normal mode runs itself, line after line: one command, typed once, on every line of a range.',
+    keys: [
+      [':%norm x', 'x on every line'],
+      [':2,4norm A--', 'append -- on lines two to four'],
+      [':g/C/norm ~', 'only on the lines that match'],
+    ],
+  },
+  /* ---------- Act III: what the hall teachers know ---------- */
+  {
+    id: 'lacework',
+    title: 'The Lacework',
+    kind: 'scroll',
+    blurb: 'Select first, then act: an operator takes whatever you hold. In a block, the rectangle is the point.',
+    keys: [
+      ['v  V  Ctrl-V', 'characters, lines, a block'],
+      ['o', 'jump to the other end of the selection'],
+      ['gv', 'select the last selection again'],
+      ['>  <', 'indent or outdent what you hold: two spaces a step here, as with :set sw=2 et (stock Vim shifts 8, a tab)'],
+      ['~  u  U', 'flip, lower or raise its case'],
+      ['Ctrl-V I  A', 'type down the left or the right edge of a block'],
+      ['Ctrl-V $A', 'append at the end of every line, however ragged'],
+      ['Ctrl-V c  r', 'rewrite a block, or fill it with one letter'],
+    ],
+  },
+  {
+    id: 'surveying',
+    title: 'The Surveyor\'s Lines',
+    kind: 'scroll',
+    blurb: 'A range names lines, and any line command takes one. `.` is this line, `$` the last, `%` all of them.',
+    keys: [
+      [':3,7d', 'delete lines three to seven'],
+      [':.,+2y', 'yank this line and the two below'],
+      [":'a,'bd", 'from mark a to mark b'],
+      [':$d', 'the last line (and :%d every line)'],
+      [':5m0', 'move line five to the top'],
+      [':1t$', 'copy line one to the end (:co is the same)'],
+    ],
+  },
+  {
+    id: 'engraving',
+    title: 'The Engraver\'s Art',
+    kind: 'scroll',
+    blurb: 'A substitution finds a pattern and writes something in its place. The pattern can be cleverer than a word.',
+    keys: [
+      [':s/old/new/', 'the first old on this line'],
+      [':%s/old/new/g', 'every old, on every line'],
+      ['\\<word\\>', 'only the whole word'],
+      ['\\( \\)  \\1', 'catch a part, then put it back anywhere'],
+      ['&', 'in the new text: whatever matched'],
+      ['~', 'in the new text: the new text you used last time'],
+      [':&&  g&', 'again on this line, then on every line'],
+      ['g  i  e', 'flags: every match, ignore case, no error if nothing matches'],
+    ],
+  },
+  {
+    id: 'sweeping',
+    title: 'The Wide Sweep',
+    kind: 'scroll',
+    blurb: '`:g` runs a command on every line that matches a pattern, `:v` on every line that does not.',
+    keys: [
+      [':g/pat/d', 'delete every line that matches'],
+      [':v/pat/d', 'delete every line that does not'],
+      [':g/pat/normal A;', 'type in Normal mode on every match'],
+      [':g/pat/m0', 'move them to the top (they arrive reversed)'],
+      [':g/pat/t$', 'copy them to the end'],
+    ],
+  },
+  {
+    id: 'automata',
+    title: 'The Clockwork',
+    kind: 'scroll',
+    blurb: '`:normal` types Normal-mode keys for you. Give it a range and it types them on every line.',
+    keys: [
+      [':normal A;', 'append ; to this line, as if typed'],
+      [':%norm A;', 'on every line'],
+      [':2,5norm 3x', 'on a range, with a count inside'],
+      [':%norm @q', 'play macro q on every line'],
+      [':norm 3@q', 'play it three times, here'],
+    ],
+  },
+  /* ---------- Act III bonus pages ---------- */
+  {
+    id: 'corners',
+    bonus: true,
+    title: 'Block Corners',
+    kind: 'scroll',
+    blurb: 'A selection has two ends, and a block has four corners. You can grab any of them.',
+    keys: [
+      ['o', 'jump to the other end of the selection'],
+      ['O', 'in a block: the other corner on this line'],
+      ['gv', 'select the last selection again'],
+      ['Ctrl-V $', 'a block out to the end of every line'],
+      ['Ctrl-V j$A;', 'append ; to each line of the block'],
+    ],
+  },
+  {
+    id: 'addresses',
+    bonus: true,
+    title: 'Search Addresses',
+    kind: 'scroll',
+    blurb: 'A line can be named by what is on it, not only by its number.',
+    keys: [
+      [':/start/,/end/d', 'from the next line with start to the next with end'],
+      [':/x/d', 'the next line that matches x'],
+      [':?x?d', 'the nearest line above that matches x'],
+      [':.;+2d', 'with ; the second address counts from the first'],
+      [':$-2,$d', 'the last three lines'],
+    ],
+  },
+  {
+    id: 'atoms',
+    bonus: true,
+    title: 'Pattern Atoms',
+    kind: 'scroll',
+    blurb: 'A pattern is made of atoms. Each one matches a kind of character, or says how many.',
+    keys: [
+      ['\\d', 'a digit'],
+      ['\\a', 'a letter'],
+      ['\\s', 'a space or a tab'],
+      ['\\w', 'a letter, a digit or _'],
+      ['.*', 'anything, as much as it can'],
+      ['x\\{2}', 'exactly two x'],
+    ],
+  },
+  {
+    id: 'recase',
+    bonus: true,
+    title: 'Case in the New Text',
+    kind: 'scroll',
+    blurb: 'The new text of a substitution can change the case of what it writes.',
+    keys: [
+      ['\\u  \\l', 'the next letter upper case, or lower'],
+      ['\\U  \\L', 'everything after it, upper case or lower'],
+      ['\\e', 'stop a \\U or \\L'],
+      [':s/\\w\\+/\\u&/g', 'capitalise every word on the line'],
+    ],
+  },
+  {
+    id: 'heart',
+    title: 'Heart Glyph',
+    kind: 'rune',
+    blurb: 'Your maximum health grows by one heart. The best secrets wait for those who come back with new runes.',
+    keys: [],
+  },
+];
+
+export const scrollById = (id: string) => SCROLLS.find((s) => s.id === id)!;
+
+/** Which grimoire rune each world key belongs to (for "you haven't found that yet" hints). */
+export const RUNE_NAMES: Record<string, string> = {
+  w: 'Word Boots',
+  b: 'Word Boots',
+  e: 'Word Boots',
+  W: 'Word Boots',
+  B: 'Word Boots',
+  E: 'Word Boots',
+  x: 'Delete Blade',
+  '0': 'Line Dash',
+  $: 'Line Dash',
+  gg: 'Top & Bottom rune',
+  G: 'Top & Bottom rune',
+  f: "Seeker's Eye",
+  t: "Seeker's Eye",
+  F: "Seeker's Eye",
+  T: "Seeker's Eye",
+  ';': "Seeker's Eye",
+  ',': "Seeker's Eye",
+  '%': 'Matching Rune',
+  '}': 'Stanza Stride',
+  '{': 'Stanza Stride',
+  m: 'Waymarks',
+  "'": 'Waymarks',
+  '`': 'Waymarks',
+  '/': 'Searchlight',
+  '?': 'Searchlight',
+  n: 'Searchlight',
+  N: 'Searchlight',
+  '*': 'Searchlight',
+  '#': 'Searchlight',
+  q: 'Waggle Dance',
+  '@': 'Waggle Dance',
+  // Act III: runes that edit the land at a lectern
+  v: 'Selection Silk',
+  V: 'Selection Silk',
+  '<C-v>': 'Selection Silk',
+  ':m': 'Range Chain',
+  ':t': 'Range Chain',
+  ':d': 'Range Chain',
+  ':s': 'Shifting Quill',
+  '&': 'Shifting Quill',
+  'g&': 'Shifting Quill',
+  ':g': 'Wide Bell',
+  ':v': 'Wide Bell',
+  ':norm': 'Clockwork Key',
+};
+
+/** A found rune unlocks its whole family. */
+export const RUNE_FAMILY: Record<string, string[]> = {
+  w: ['w', 'W'],
+  b: ['b', 'B'],
+  e: ['e', 'E'],
+  f: ['f', 'F', ';', ','],
+  t: ['t', 'T'],
+  '}': ['}', '{'],
+  m: ['m', "'", '`'],
+  '/': ['/', '?', 'n', 'N', '*', '#'],
+  q: ['q', '@'],
+  v: ['v', 'V', '<C-v>'],
+  ':m': [':m', ':t', ':d'],
+  ':s': [':s', '&', 'g&'],
+  ':g': [':g', ':v'],
+  ':norm': [':norm'],
+};
+
+export function hasRune(runes: readonly string[], key: string): boolean {
+  if ('hjkl'.includes(key)) return true;
+  for (const r of runes) {
+    if (r === key) return true;
+    if (RUNE_FAMILY[r]?.includes(key)) return true;
+  }
+  return false;
+}
+
+/** Buffer motions taught with a world rune they are not part of: the Line Dash's scroll teaches `^`. */
+const TAUGHT_WITH: Record<string, string> = { '^': '0' };
+
+/** Whether the runes found so far have taught a motion, in a buffer as in the world (a battle's reach rounds). */
+export function knowsMotion(runes: readonly string[], key: string): boolean {
+  return hasRune(runes, TAUGHT_WITH[key] ?? key);
+}

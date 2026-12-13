@@ -1,0 +1,63 @@
+/**
+ * The Hive's dance puzzles, in the same text format as spriteData.ts (one palette character per pixel,
+ * `.` clear): the drones that copy a dance, the cradles they come home to, and the wax they melt.
+ */
+export const SPRITES: Record<string, string[]> = {
+  // a drone: round, big-eyed and stingless, nothing like a wasp
+  drone: [
+    '................',
+    '..ww........ww..',
+    '.wccw......wccw.',
+    '.wcccw....wcccw.',
+    '..wccwkkkkwccw..',
+    '...wwkyyyykww...',
+    '....kyyyyyyk....',
+    '...kkkyyyykkk...',
+    '..kwwkyyyykwwk..',
+    '..kwkkyyyykkwk..',
+    '..kkkDDDDDDkkk..',
+    '...kyyyyyyyyk...',
+    '...kDDDDDDDDk...',
+    '....kyyyyyyk....',
+    '.....kkkkkk.....',
+    '................',
+  ],
+  // an empty wax cell set into the floor, waiting for its drone
+  cradle: [
+    '................',
+    '................',
+    '.....kkkkkk.....',
+    '....koyyyyok....',
+    '...koyddddyok...',
+    '..koydDDDDdyok..',
+    '..koydDDDDdyok..',
+    '..koydDDDDdyok..',
+    '..koydDDDDdyok..',
+    '...koyddddyok...',
+    '....koyyyyok....',
+    '.....kkkkkk.....',
+    '................',
+    '................',
+    '................',
+    '................',
+  ],
+  // a wall of comb, sealed with wax
+  wax: [
+    '.kkkkkkkkkkkkkk.',
+    'kywyoyyyyyoyyyyk',
+    'kyyoyoyyyoyoyyyk',
+    'kyoyyyoyoyyyoyyk',
+    'koyyyyyoyyyyyoyk',
+    'kyoyyyoyoyyyoyok',
+    'kyyoyoyyyoyoywyk',
+    'kyyyoyyyyyoyyyyk',
+    'kyyoyoyyyoyoyyyk',
+    'kyoyyyoyoyyyoyyk',
+    'koyyyyyoyyyyyoyk',
+    'kyoyyyoyoyyyoyok',
+    'kyyoyoyyyoyoyyyk',
+    'kddddddddddddddk',
+    'kDDDDDDDDDDDDDDk',
+    '.kkkkkkkkkkkkkk.',
+  ],
+};

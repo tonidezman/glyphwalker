@@ -1,0 +1,33 @@
+# Keep the build context small: the image is built from the sources and the lockfile only.
+**/node_modules
+dist
+coverage
+
+# local work folders (screenshots, snapshots, notes, experiments)
+.shots
+.snapshots
+.plan
+.stable
+.scratch
+
+# not needed to build or serve the game
+.git
+.github
+docs
+tests
+tools
+*.md
+Dockerfile
+docker-compose.yml
+.dockerignore
+Makefile
+.editorconfig
+.gitattributes
+.nvmrc
+
+# editors and OS clutter
+.DS_Store
+.vscode
+.idea
+*.log
+*.swp

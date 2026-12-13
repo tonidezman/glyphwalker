@@ -1,0 +1,28 @@
+# Play Glyphwalker without installing Node.js:
+#
+#   docker compose up               then open http://localhost:8080 (Ctrl+C stops it)
+#   docker compose up --detach      the same, in the background (stop it with: docker compose down)
+#
+# Every `up` builds the image from the source first (--build is implied), so it always serves your checkout.
+# Another port:  GLYPHWALKER_PORT=3000 docker compose up
+# (make docker and make docker-down do the same in the background, and wait until the game answers.)
+
+name: glyphwalker
+
+services:
+  web:
+    build:
+      context: .
+    image: glyphwalker:latest
+    # Rebuild on every `up` (seconds, thanks to the layer cache), so a plain `docker compose up` after a
+    # `git pull` serves the new version rather than an old image.
+    pull_policy: build
+    ports:
+      - "${GLYPHWALKER_PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

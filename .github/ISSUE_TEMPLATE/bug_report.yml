@@ -1,0 +1,115 @@
+name: Bug report
+description: Something is broken, or Vim behaves differently here than in real Vim.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The exact keys you pressed are the most useful thing you can give: the game is deterministic, so the same keys on the same puzzle show the same bug.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - The game misbehaves (error, freeze, wrong screen, lost progress)
+        - Vim works differently here than in real Vim
+        - A puzzle, hole or battle cannot be solved, or its par looks wrong
+        - Text or layout looks wrong
+        - Sound or music
+        - Something else
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where in the game?
+      options:
+        - Adventure, Act I
+        - Adventure, Act II (the Scriptorium)
+        - Adventure, Act III (the Undertext)
+        - Battle Arena
+        - Golf Dojo
+        - Daily Kata
+        - Practice
+        - Gauntlet
+        - Profile
+        - Title screen or Options
+        - Everywhere, or not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a Vim difference, say what real Vim does with the same keys (and your Vim version, if you know it).
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and keys
+      description: Name the place (hole or kata name, battle, map, or the Gauntlet run code) and the keys in Vim notation, such as `3wcwfoo<Esc>`.
+      placeholder: |
+        1. Golf Dojo > Word Hops > hole 4
+        2. Typed: wwdw
+        3. The buffer showed ... but the target was ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Difficulty
+      options:
+        - Easy
+        - Medium
+        - Hard
+        - Hardcore
+        - Not sure
+
+  - type: dropdown
+    id: running
+    attributes:
+      label: How are you playing?
+      options:
+        - Online (GitHub Pages)
+        - make
+        - Docker
+        - npm run dev
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, operating system and keyboard layout
+      placeholder: Firefox 146 on Ubuntu 24.04, German keyboard
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The version in package.json, or the commit you built from, if you know it.
+      placeholder: 1.0.0
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors (optional)
+      description: Open the browser's developer tools (F12 or Cmd+Option+I) and copy anything red from the Console tab.
+      render: text
+
+  - type: textarea
+    id: save
+    attributes:
+      label: Save data (optional)
+      description: |
+        If the bug depends on your progress, attach the file from **Options > Save data > Export save** (zip it if GitHub refuses the file). It holds only game progress and settings.

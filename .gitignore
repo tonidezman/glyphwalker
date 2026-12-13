@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+
+# local work folders (screenshots, snapshots, notes, experiments)
+.snapshots
+.shots
+.plan
+.stable
+.scratch
+
+# raw recordings that `node tools/record-demo.mjs --keep` leaves next to the GIFs
+docs/media/*.webm
+docs/media/*.marks.json

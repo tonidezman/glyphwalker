@@ -1,0 +1,21 @@
+# LF line endings in the repository and in every checkout, Windows included (make needs them in the Makefile).
+* text=auto eol=lf
+
+# Binary files: never convert their bytes.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.mp4   binary
+*.webm  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.pdf   binary
+*.zip   binary
+
+# The frozen Daily Kata and Gauntlet pools are generated: collapsed in diffs, left out of the language statistics.
+src/modes/pools/*.json linguist-generated=true

@@ -1,0 +1,571 @@
+/* golf courses, tees, cards. Owned by the golf lane; loaded after style.css so it can override it. */
+
+/* ---------- the Dojo: courses on the left, holes on the right ---------- */
+.golf-list.dojo {
+  width: min(calc(var(--u) * 160), 95vw);
+}
+.tally .tee-badge {
+  margin-right: calc(var(--u) * 0.6);
+}
+.gl-card.sel .medal.none,
+.daily-card .medal.none {
+  background: #2a3060;
+  border-color: #7f8bb0;
+}
+.tee-badge {
+  display: inline-block;
+  padding: calc(var(--u) * 0.5) calc(var(--u) * 1.4);
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--lime);
+  border: calc(var(--u) * 0.3) solid var(--ink);
+  border-radius: calc(var(--u) * 0.6);
+  white-space: nowrap;
+}
+.dojo-body {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 40) minmax(0, 1fr);
+  gap: calc(var(--u) * 2.4);
+  align-items: start;
+}
+.dojo-courses {
+  list-style: none;
+  margin: 0;
+  /* sixteen courses and the Club Rules outgrow the window: the list scrolls, the scene keeps the choice in view */
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.6);
+  max-height: calc(var(--u) * 64);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.dojo-courses::-webkit-scrollbar {
+  display: none;
+}
+/* the list's cut edges say so: a cue where more courses and cards lie past them (the scene sets more-up and
+   more-down, since the scrollbar is hidden) */
+.dojo-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.dojo-list .dojo-courses {
+  flex: 1 1 auto;
+  /* the chosen row, scrolled into view, stays clear of the cues */
+  scroll-padding-block: calc(var(--u) * 4.4);
+}
+.dl-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--u) * 5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: calc(var(--u) * 0.3);
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  text-shadow: 0 calc(var(--u) * 0.3) 0 var(--ink);
+  background: linear-gradient(to bottom, rgba(13, 14, 30, 0), rgba(13, 14, 30, 0.95) 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.dl-cue.down {
+  bottom: 0;
+}
+.dl-cue.up {
+  top: 0;
+  height: calc(var(--u) * 3.4);
+  align-items: flex-start;
+  padding: calc(var(--u) * 0.3) 0 0;
+  background: linear-gradient(to top, rgba(13, 14, 30, 0), rgba(13, 14, 30, 0.95) 70%);
+}
+.dojo-list.more-down .dl-cue.down,
+.dojo-list.more-up .dl-cue.up {
+  opacity: 1;
+}
+/* courses and cards: one line each, the count on the right */
+.dc.slim {
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 1.2);
+}
+.dc.slim .dc-num {
+  font-size: calc(var(--u) * 1.5);
+}
+.dc.slim .dc-txt b {
+  font-size: calc(var(--u) * 2.2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-count {
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.7);
+  color: var(--dim);
+}
+.dc.slim .dc-mark {
+  width: calc(var(--u) * 1.8);
+  font-size: calc(var(--u) * 2);
+}
+.dc-sep {
+  margin: calc(var(--u) * 1) 0 calc(var(--u) * 0.2);
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--purple);
+}
+.dc.rule {
+  background: rgba(46, 32, 66, 0.85);
+}
+.dc.rule .dc-num {
+  color: var(--purple);
+}
+.dc.rule.sel {
+  background: #46306e;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.35) var(--purple), 0 0 calc(var(--u) * 2.4) rgba(180, 140, 240, 0.3);
+}
+.dc {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+  padding: calc(var(--u) * 1) calc(var(--u) * 1.4);
+  background: rgba(32, 35, 60, 0.82);
+  border: calc(var(--u) * 0.3) solid var(--ink);
+  border-radius: calc(var(--u) * 0.8);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.25) #363b62;
+}
+.dc.sel {
+  background: #323a6e;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.35) var(--cyan), 0 0 calc(var(--u) * 2.4) rgba(115, 239, 247, 0.3);
+}
+.dc.daily {
+  margin-bottom: calc(var(--u) * 0.8);
+  background: rgba(64, 48, 28, 0.85);
+}
+.dc.daily.sel {
+  background: #5a4426;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.35) var(--yellow), 0 0 calc(var(--u) * 2.4) rgba(255, 205, 117, 0.3);
+}
+.dc-num {
+  width: calc(var(--u) * 3);
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.8);
+  color: var(--dim);
+}
+.dc.sel .dc-num {
+  color: var(--cyan);
+}
+.dc.daily .dc-num {
+  color: var(--yellow);
+}
+.dc-txt {
+  flex: 1;
+  min-width: 0;
+}
+.dc-txt b {
+  display: block;
+  font-size: calc(var(--u) * 2.5);
+  font-weight: 600;
+}
+.dc-txt small {
+  display: block;
+  font-size: calc(var(--u) * 1.8);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-mark {
+  width: calc(var(--u) * 2.4);
+  text-align: center;
+  font-size: calc(var(--u) * 2.4);
+}
+.dc.done .dc-mark::after {
+  content: '✓';
+  color: var(--lime);
+}
+.dc.locked {
+  opacity: 0.55;
+}
+
+
+.dp-head {
+  margin-bottom: calc(var(--u) * 1.6);
+}
+.golf .dp-head h2 {
+  margin: 0 0 calc(var(--u) * 0.8);
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: calc(var(--u) * 2.4);
+}
+.golf .dp-head p {
+  font-size: calc(var(--u) * 2.2);
+}
+.dojo .gl-grid {
+  gap: calc(var(--u) * 1.1);
+}
+.gl-grid.locked .gl-card {
+  opacity: 0.45;
+  filter: saturate(0.4);
+}
+.gl-card {
+  position: relative;
+}
+.gl-card.cleared::after {
+  content: '✓';
+  position: absolute;
+  top: calc(var(--u) * 0.4);
+  right: calc(var(--u) * 0.9);
+  font-size: calc(var(--u) * 1.7);
+  color: var(--lime);
+}
+.dp-lock {
+  margin-top: calc(var(--u) * 1.8);
+  padding: calc(var(--u) * 1.2) calc(var(--u) * 1.8);
+  font-size: calc(var(--u) * 2.2);
+  color: #c9d0e6;
+  background: rgba(13, 14, 26, 0.7);
+  border: calc(var(--u) * 0.3) dashed #454b78;
+  border-radius: calc(var(--u) * 0.8);
+}
+.gl-note {
+  min-height: calc(var(--u) * 3.6);
+  margin-top: calc(var(--u) * 1.4);
+  text-align: center;
+  font-size: calc(var(--u) * 2.2);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.gl-note.show {
+  opacity: 1;
+}
+.dojo .gl-foot {
+  margin-top: calc(var(--u) * 0.6);
+}
+
+/* ---------- Club Rules ---------- */
+.rule-badge {
+  display: inline-block;
+  padding: calc(var(--u) * 0.5) calc(var(--u) * 1.2);
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.2);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #fff;
+  background: #6b3fa8;
+  border: calc(var(--u) * 0.3) solid var(--ink);
+  border-radius: calc(var(--u) * 0.6);
+  white-space: nowrap;
+}
+.golf .dp-head.rules h2 .rule-badge {
+  margin-left: calc(var(--u) * 1);
+}
+.card-tally {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.6);
+  margin-top: calc(var(--u) * 1);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.9);
+  color: #b9c2e0;
+}
+.card-tally .medal {
+  margin-left: calc(var(--u) * 0.8);
+}
+.gl-card.rule.sel {
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.35) var(--purple), 0 0 calc(var(--u) * 3) rgba(180, 140, 240, 0.35);
+}
+.gl-card.rule.sel .num {
+  color: var(--purple);
+}
+.gl-card.rule.locked {
+  opacity: 0.45;
+  filter: saturate(0.4);
+}
+.dp-rules-note {
+  margin-top: calc(var(--u) * 1.6);
+  font-size: calc(var(--u) * 2);
+  color: var(--dim);
+}
+
+/* ---------- the Daily hole ---------- */
+.daily-card {
+  padding: calc(var(--u) * 2) calc(var(--u) * 2.4);
+  background: #323a6e;
+  border: calc(var(--u) * 0.3) solid var(--ink);
+  border-radius: calc(var(--u) * 0.8);
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.35) var(--yellow);
+}
+.daily-card .from {
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.daily-card .t {
+  margin: calc(var(--u) * 1) 0 calc(var(--u) * 0.6);
+  font-size: calc(var(--u) * 3.2);
+  font-weight: 600;
+}
+.daily-card .d {
+  font-size: calc(var(--u) * 2.3);
+  color: #c9d0e6;
+}
+.daily-card .score {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+  margin-top: calc(var(--u) * 1.4);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 2);
+  color: #b9c2e0;
+}
+.streak {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--u) * 1);
+  margin-top: calc(var(--u) * 2.2);
+}
+.streak b {
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: calc(var(--u) * 3.2);
+  color: var(--yellow);
+}
+.streak span {
+  margin-right: calc(var(--u) * 2.4);
+  color: var(--dim);
+  font-size: calc(var(--u) * 2.1);
+}
+.golf p.daily-msg {
+  margin-top: calc(var(--u) * 1.2);
+  font-size: calc(var(--u) * 2.2);
+}
+
+/* ---------- playing ---------- */
+.gp-head .tee-badge,
+.gp-head .rule-badge {
+  margin-top: calc(var(--u) * 1.2);
+}
+/* the ghost of your best run, lit up as far as this attempt has got */
+.gp-ghost {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+  margin-top: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 1.8);
+  line-height: 2;
+}
+.gp-ghost .lbl {
+  flex: none;
+  background: #9aa6d6;
+}
+.gp-ghost .gk {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+.gp-ghost kbd {
+  opacity: 0.45;
+}
+.gp-ghost kbd.past {
+  opacity: 0.18;
+}
+.gp-ghost kbd.now {
+  opacity: 1;
+  background: #c9d3ff;
+}
+.gp-ghost em {
+  flex: none;
+  font-style: normal;
+  font-family: var(--mono);
+  color: var(--orange);
+}
+.gp-lines {
+  margin-top: calc(var(--u) * 0.8);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.9);
+  color: var(--dim);
+}
+
+/* ---------- result card ---------- */
+/* you, your best and par on one scale */
+.r-vs {
+  display: grid;
+  gap: calc(var(--u) * 0.7);
+  margin: calc(var(--u) * 2) auto calc(var(--u) * 1.6);
+  width: min(100%, calc(var(--u) * 60));
+  font-size: calc(var(--u) * 2);
+}
+.vs {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 12) 1fr calc(var(--u) * 6);
+  align-items: center;
+  gap: calc(var(--u) * 1.2);
+  text-align: left;
+}
+.vs span {
+  color: var(--dim);
+}
+.vs .track {
+  height: calc(var(--u) * 1.6);
+  background: rgba(13, 14, 26, 0.6);
+  border-radius: calc(var(--u) * 0.4);
+}
+.vs i {
+  display: block;
+  height: 100%;
+  border-radius: calc(var(--u) * 0.4);
+  background: var(--sky);
+}
+.vs.best i {
+  background: #9aa6d6;
+}
+.vs.par i {
+  background: var(--yellow);
+}
+.vs b {
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: calc(var(--u) * 2.2);
+  color: #fff;
+  /* a long attempt's three digits stay on one line */
+  white-space: nowrap;
+}
+.vs em {
+  grid-column: 2;
+  font-style: normal;
+  font-size: calc(var(--u) * 1.7);
+  color: var(--lime);
+}
+.r-bells {
+  margin-top: calc(var(--u) * -0.6);
+  font-size: calc(var(--u) * 1.8);
+  color: var(--orange);
+}
+.r-keys.ghost kbd {
+  opacity: 0.7;
+}
+/* a long attempt keeps its last keys (see CARD_KEYS) */
+.r-keys .more {
+  margin-right: 0.3em;
+  color: var(--dim);
+}
+/* the card fits the window: medal, verdict and key legend stay put, and what lies between them scrolls (j and k) */
+.golf-done {
+  max-height: calc(100vh - var(--u0) * 2);
+  display: flex;
+  flex-direction: column;
+}
+.golf-done > * {
+  flex: none;
+}
+.golf-done > .r-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.golf-done > .r-body::-webkit-scrollbar {
+  display: none;
+}
+.r-scrollkeys {
+  display: none;
+}
+.golf-done.scrolls .r-scrollkeys {
+  display: inline;
+}
+/* with big text the medal and the card's margins shrink, as the title screen's lockup does */
+:root[data-text-scale='125'] .golf-done .big-medal,
+:root[data-text-scale='150'] .golf-done .big-medal {
+  --u: calc(var(--u0) * 0.75);
+}
+:root[data-text-scale='125'] .golf-done,
+:root[data-text-scale='150'] .golf-done {
+  padding-top: calc(var(--u0) * 3);
+  padding-bottom: calc(var(--u0) * 2.4);
+}
+.r-tee {
+  font-family: var(--pixel);
+  font-size: calc(var(--u) * 1.3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: calc(var(--u) * -0.6);
+}
+.r-lines {
+  margin-top: calc(var(--u) * -0.8);
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 1.9);
+  color: var(--dim);
+}
+.r-open {
+  margin-top: calc(var(--u) * 1.2);
+  font-size: calc(var(--u) * 2.3);
+  color: var(--lime);
+}
+
+/* ---------- bigger text (Options → Text size) ---------- */
+/* the Dojo can outgrow the window: its head and key legend stay put while the courses and the holes scroll
+   between them, each on its own (the scene keeps the choice in view), padded so glows are not cut */
+:root[data-text-scale='125'] .golf-list.dojo,
+:root[data-text-scale='150'] .golf-list.dojo {
+  max-height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  overflow: hidden;
+  padding: calc(var(--u0) * 2.4) calc(var(--u0) * 1.6);
+}
+:root[data-text-scale='125'] .dojo-body,
+:root[data-text-scale='150'] .dojo-body {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+:root[data-text-scale='125'] .dojo-courses,
+:root[data-text-scale='150'] .dojo-courses {
+  max-height: none;
+  min-height: 0;
+}
+:root[data-text-scale='125'] .dojo-pane,
+:root[data-text-scale='150'] .dojo-pane {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  /* room for the chosen card's glow */
+  padding: calc(var(--u0) * 0.8);
+}
+:root[data-text-scale='125'] .dojo-pane::-webkit-scrollbar,
+:root[data-text-scale='150'] .dojo-pane::-webkit-scrollbar {
+  display: none;
+}
+/* with big text the heading shrinks, as the title screen's lockup does */
+:root[data-text-scale='125'] .dojo .gl-head h1,
+:root[data-text-scale='150'] .dojo .gl-head h1 {
+  font-size: calc(var(--u0) * 4.4);
+}
+/* the course list needs less than its scaled share, and hole names must wrap between words, not inside them */
+:root[data-text-scale='125'] .dojo-body {
+  grid-template-columns: calc(var(--u) * 34) minmax(0, 1fr);
+}
+:root[data-text-scale='150'] .dojo-body {
+  grid-template-columns: calc(var(--u) * 32) minmax(0, 1fr);
+}
+:root[data-text-scale='150'] .dojo .gl-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
